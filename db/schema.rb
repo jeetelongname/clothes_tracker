@@ -10,11 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_15_010430) do
-  create_table "clothings", force: :cascade do |t|
+ActiveRecord::Schema[8.0].define(version: 2025_10_16_163220) do
+  create_table "items", force: :cascade do |t|
     t.string "name"
+    t.string "filename"
+    t.datetime "aquired"
+    t.integer "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_items_on_user_id"
+  end
+
+  create_table "items_tags", id: false, force: :cascade do |t|
+    t.integer "items_id"
+    t.integer "tags_id"
+    t.index ["items_id"], name: "index_items_tags_on_items_id"
+    t.index ["tags_id"], name: "index_items_tags_on_tags_id"
   end
 
   create_table "sessions", force: :cascade do |t|
@@ -26,11 +37,19 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_15_010430) do
     t.index ["user_id"], name: "index_sessions_on_user_id"
   end
 
+  create_table "tags", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "desc"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email_address", null: false
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
